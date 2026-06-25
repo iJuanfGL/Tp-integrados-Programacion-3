@@ -27,21 +27,24 @@ import java.util.Map;
 @RestControllerAdvice
 public class GlobalExceptionHandler
 {
-    @ExceptionHandler(MethodArgumentNotValidException.class)
-    public ResponseEntity<ErrorResponse> handleValidationExceptions(MethodArgumentNotValidException ex, HttpServletRequest request) {
-        Map<String, String> errors = new HashMap<>();
-        ex.getBindingResult().getFieldErrors().forEach(error ->
-                errors.put(error.getField(), error.getDefaultMessage()));
+    @ExceptionHandler(MethodArgumentNotValidException.class) // Captura errores de validación de los DTOs
+    public ResponseEntity<ErrorResponse> handleValidationExceptions(MethodArgumentNotValidException ex, HttpServletRequest request)
+    {
 
-        ErrorResponse errorBody = ErrorResponse.builder()
+        Map<String, String> errors = new HashMap<>(); // Crea el mapa para guardar el error
+
+        ex.getBindingResult().getFieldErrors().forEach(error -> // Recorre la lista de campos que fallaron
+                errors.put(error.getField(), error.getDefaultMessage())); // Guarda el nombre del campo y el mensaje
+
+        ErrorResponse errorBody = ErrorResponse.builder() // Inicia la construcción de la respuesta personalizada
                 .timestamp(LocalDateTime.now())
                 .status(HttpStatus.BAD_REQUEST.value())
                 .message("Se encontraron errores en los campos enviados.")
                 .path(request.getRequestURI())
-                .validaciones(errors) // <--- Acá le pasás el mapa limpio
+                .validaciones(errors) // Mete el mapa con el detalle de cada campo fallido
                 .build();
 
-        return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(errorBody);
+        return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(errorBody); // Envía la respuesta con el JSON y estado 400
     }
 
     @ExceptionHandler(ResourceNotFoundException.class)
@@ -52,7 +55,7 @@ public class GlobalExceptionHandler
                 .status(HttpStatus.NOT_FOUND.value())  // Codigo de estado del error devuelto por el servidor
                 .message(ex.getMessage())  //Mensaje personalizado dentro del service
                 .path(request.getRequestURI())  //Endpoint en el cual ocurrio el error
-                .build();
+                .build();   // Crea el objeto definitivo ErrorResponse
         return new ResponseEntity<>(error, HttpStatus.NOT_FOUND);
     }
 

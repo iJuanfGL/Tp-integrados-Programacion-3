@@ -66,8 +66,7 @@ public class BuqueController
         return ResponseEntity.noContent().build(); // Devuelve 204 No Content
     }
 
-    // 7. AGREGAR PUERTO A LA RUTA COMERCIAL del Buque
-    // Ejemplo de URL: POST /buques/1/puertos/3
+    // 7. AGREGAR PUERTO A LA RUTA COMERCIAL de Buque
     @PostMapping("/{buqueId}/puertos/{puertoId}")
     public ResponseEntity<BuqueResponse> agregarPuertoARuta(@PathVariable Long buqueId, @PathVariable Long puertoId)
     {

@@ -68,7 +68,6 @@ public class ContenedorController
     }
 
     // 7. PROCESO DE EMBARQUE (Operación crítica con PATCH)
-    // Ejemplo de URL: PATCH /api/contenedores/5/embarcar
     @PatchMapping("/{id}/embarcar")
     public ResponseEntity<ContenedorResponse> embarcarContenedor(@PathVariable Long id, @Valid @RequestBody ContenedorEnbarqueDTO dto)
     {

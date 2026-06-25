@@ -121,21 +121,18 @@ public class BuqueServiceImp implements BuqueService
     @Transactional
     public BuqueResponse agregarPuertoARuta(Long buqueId, Long puertoId)
     {
-        // 1. Buscamos el Buque
         BuqueEntity buque = buqueRepository.findByIdBuqueAndEsActivoTrue(buqueId)
                 .orElseThrow(() -> new BuqueNotFoundException("Buque no encontrado"));
 
-        // 2. Buscamos el Puerto
         PuertoEntity puerto = puertoRepository.findByIdPuertoAndEsActivoTrue(puertoId)
                 .orElseThrow(() -> new PuertoNotFoundException("Puerto no encontrado"));
 
-        // 3. Validamos que el puerto no esté ya en la ruta para evitar duplicados
         if (buque.getRutaComercial().contains(puerto))
         {
             throw new BadRequestException("El puerto ya se encuentra en la ruta comercial de este buque");
         }
 
-        // 4. Agregamos y guardamos (Hibernate hace el INSERT en la tabla intermedia automáticamente)
+
         buque.getRutaComercial().add(puerto);
 
         BuqueEntity buqueGuardado = buqueRepository.save(buque);

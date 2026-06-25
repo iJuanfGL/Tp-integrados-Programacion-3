@@ -29,4 +29,5 @@ public class ContenedorResponse
     private Long idBuque;
     private String buqueNombre;
 
+    //Mejora la seguridad y el rendimiento
 }
